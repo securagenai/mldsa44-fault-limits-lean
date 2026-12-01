@@ -1,0 +1,6 @@
+{"version": "1.2.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "MLDSA44FaultLimits",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

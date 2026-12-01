@@ -1,0 +1,20 @@
+% Drop-in section for the extended version. Requires booktabs and tabularx
+% (both loaded by main.tex). Replace <URL> with the archived repository DOI.
+\section{Machine-checked statements}\label{\slabelprefix sec:lean}
+The mathematical statements of the paper are formalized in Lean~4 (v4.33.0, core library only, no Mathlib) at \url{<URL>}. Every proof is checked by the Lean kernel and uses only the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}; there is no \texttt{sorry} and no native evaluation. Table~\ref{\slabelprefix tab:lean} lists the statements and their explicit hypotheses. The formalization concerns abstract models. It does not check any fault-campaign count, cost figure or property of the compiled binaries, and SHAKE256 enters only through the stated no-collision hypotheses.
+
+\begin{table}[ht]\centering\footnotesize
+\caption{Statements checked in Lean and their explicit hypotheses.}\label{\slabelprefix tab:lean}
+\begin{tabularx}{\linewidth}{@{}p{.07\linewidth}X p{.30\linewidth}@{}}\toprule
+Ref. & Statement & Hypotheses \\ \midrule
+\S4 & Fixed-length fields make the KDF input injective; an evidence or challenge mismatch changes the outgoing key & no KDF collision on the two inputs \\
+\S4 & Bypassing the final comparison publishes $C\oplus S(k_{\rm in})\oplus S(k_{\rm out})$, which equals $C$ iff the two streams agree & distinct streams for distinct keys \\
+\S7, \S8 & A public incoming key (zero or keyless) lets any reader decode all of $B$; two absorbs at one sponge position cancel & XOR-absorb model \\
+\S4, \S9 & OR tokens are zero only on equality; the sum-of-XOR token is zero only on equality iff $255n<2^w$ & --- \\
+\S9 & W5 checked: one fault on the decision releases the candidate with success status & --- \\
+\S9 & W5 hardened, release code of Fig.~\ref{fig:release-code}: any single fault on the early branch, either token, either mask, the combined mask or one AND of the copy leaves $B$ untouched or all-zero, returns $-1$ and writes $L$ only as 99; the only single fault that publishes the candidate overwrites the shared evidence record with its expected value; two token faults publish it. Proved for the transcribed C functions: $\mathrm{ok\_mask}$ is all-ones for a zero token and zero otherwise, and both tokens are zero only on equality & --- (model starts after the inspection) \\
+\S4 & Stage constants: weight 32, step words 28--36, any two of the 15 constants at distance $\ge 21$, each the XOR of its four steps; a stage word equals its constant iff all four rows pass, and otherwise differs in $\ge 26$ bits & --- \\
+\S6 & Unaffected rows satisfy $z_j-z'_j=(c-c')s_{1,j}$; one faulted row leaves 768 recoverable coefficients, faults in distinct rows all 1{,}024 & $c-c'$ (or $c$) invertible \\
+\S7 & $\kappa\equiv0\pmod 4$ detects a fault iff it changes $\kappa\bmod 4$, so it misses single-bit and adjacent upsets from bit~2 upwards & --- \\
+--- & ML-DSA-44 sizes, the Wilson endpoints for zero counts and the arithmetic identities between reported figures & $z^2\in[3.8414588,3.8414589]$ \\
+\bottomrule\end{tabularx}\end{table}

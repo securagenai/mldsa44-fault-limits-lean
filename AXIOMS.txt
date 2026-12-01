@@ -1,0 +1,88 @@
+'MLDSA44FaultLimits.MLDSA44.sigBytes_eq' does not depend on any axioms
+'MLDSA44FaultLimits.MLDSA44.sigBytes_split' does not depend on any axioms
+'MLDSA44FaultLimits.MLDSA44.packed_key_bits' does not depend on any axioms
+'MLDSA44FaultLimits.MLDSA44.three_rows' does not depend on any axioms
+'MLDSA44FaultLimits.KeyBinding.kdfInput_injective' depends on axioms: [propext, Quot.sound]
+'MLDSA44FaultLimits.KeyBinding.key_binding' depends on axioms: [propext, Quot.sound]
+'MLDSA44FaultLimits.KeyBinding.release_correct' depends on axioms: [propext, Quot.sound]
+'MLDSA44FaultLimits.KeyBinding.bypass_restores_iff' depends on axioms: [propext, Quot.sound]
+'MLDSA44FaultLimits.KeyBinding.bypass_scrambled' depends on axioms: [propext, Quot.sound]
+'MLDSA44FaultLimits.KeyBinding.mismatch_bypass_scrambled' depends on axioms: [propext, Quot.sound]
+'MLDSA44FaultLimits.KeyBinding.public_key_decodes' depends on axioms: [propext, Quot.sound]
+'MLDSA44FaultLimits.KeyBinding.double_absorb_cancels' depends on axioms: [propext, Quot.sound]
+'MLDSA44FaultLimits.Accumulators.orToken_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLDSA44FaultLimits.Accumulators.orAcc_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLDSA44FaultLimits.Accumulators.orAcc_reverse_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLDSA44FaultLimits.Accumulators.sumToken_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLDSA44FaultLimits.Accumulators.sumToken_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLDSA44FaultLimits.Accumulators.sumToken_sound_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLDSA44FaultLimits.Accumulators.sumToken32_max_length' does not depend on any axioms
+'MLDSA44FaultLimits.ReleaseDecision.w5Checked_one_fault_releases' depends on axioms: [propext]
+'MLDSA44FaultLimits.ReleaseDecision.w5Hardened_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLDSA44FaultLimits.ReleaseDecision.w5Hardened_one_fault_safe' depends on axioms: [propext, Quot.sound]
+'MLDSA44FaultLimits.ReleaseDecision.w5Hardened_two_faults_release' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLDSA44FaultLimits.ReleaseDecision.w5Hardened_three_faults_release' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLDSA44FaultLimits.ReleaseDecision.weak_mask_spec_insufficient' depends on axioms: [propext, Quot.sound]
+'MLDSA44FaultLimits.ReleaseDecision.accImpl_one_fault_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLDSA44FaultLimits.ReleaseFig2.fig2_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLDSA44FaultLimits.ReleaseFig2.fig2_single_fault_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLDSA44FaultLimits.ReleaseFig2.fig2_evidence_fault_releases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLDSA44FaultLimits.ReleaseFig2.fig2_evidence_fault_safe' depends on axioms: [propext, Quot.sound]
+'MLDSA44FaultLimits.ReleaseFig2.fig2_only_evidence_fault_releases' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLDSA44FaultLimits.ReleaseFig2.fig2_two_faults_release' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLDSA44FaultLimits.ReleaseFig2.fig2_acc_single_fault_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLDSA44FaultLimits.EvaluatedCode.okMaskC_exact' depends on axioms: [propext, Quot.sound]
+'MLDSA44FaultLimits.EvaluatedCode.withCount_short' depends on axioms: [propext, Quot.sound]
+'MLDSA44FaultLimits.EvaluatedCode.tokFwdC_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLDSA44FaultLimits.EvaluatedCode.tokBwdC_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLDSA44FaultLimits.EvaluatedCode.code_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLDSA44FaultLimits.EvaluatedCode.code_single_fault_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLDSA44FaultLimits.EvaluatedCode.code_only_evidence_fault_releases' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLDSA44FaultLimits.EvaluatedCode.code_evidence_fault_releases' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MLDSA44FaultLimits.EvaluatedCode.code_two_faults_release' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLDSA44FaultLimits.StageConstants.all_lt' does not depend on any axioms
+'MLDSA44FaultLimits.StageConstants.magic_eq_xor_steps' depends on axioms: [propext]
+'MLDSA44FaultLimits.StageConstants.magic_weights' does not depend on any axioms
+'MLDSA44FaultLimits.StageConstants.step_weights' does not depend on any axioms
+'MLDSA44FaultLimits.StageConstants.min_distance' depends on axioms: [propext]
+'MLDSA44FaultLimits.StageConstants.min_distance_attained' depends on axioms: [propext]
+'MLDSA44FaultLimits.StageConstants.stage_eq_iff_ver' depends on axioms: [propext]
+'MLDSA44FaultLimits.StageConstants.stage_eq_iff_bnd' depends on axioms: [propext]
+'MLDSA44FaultLimits.StageConstants.stage_eq_iff_msk' depends on axioms: [propext]
+'MLDSA44FaultLimits.StageConstants.stage_partial_far' depends on axioms: [propext]
+'MLDSA44FaultLimits.KeyRecovery.differential_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLDSA44FaultLimits.KeyRecovery.recover_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLDSA44FaultLimits.KeyRecovery.recover_from_known_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLDSA44FaultLimits.KeyRecovery.recover_unaffected_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLDSA44FaultLimits.KeyRecovery.distinct_rows_recover_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLDSA44FaultLimits.KeyRecovery.one_row_fault_recovers_three' does not depend on any axioms
+'MLDSA44FaultLimits.KeyRecovery.distinct_rows_cover' depends on axioms: [propext]
+'MLDSA44FaultLimits.Counter.reachable_iff' depends on axioms: [propext, Quot.sound]
+'MLDSA44FaultLimits.Counter.fifty_one_unreachable' depends on axioms: [propext, Quot.sound]
+'MLDSA44FaultLimits.Counter.trial64_flip' depends on axioms: [propext]
+'MLDSA44FaultLimits.Counter.trial64_nonces_disjoint' does not depend on any axioms
+'MLDSA44FaultLimits.Counter.residue_check_detects_iff' depends on axioms: [propext, Quot.sound]
+'MLDSA44FaultLimits.Counter.single_bit_detected_iff' depends on axioms: [propext, Quot.sound]
+'MLDSA44FaultLimits.Counter.adjacent_bits_detected_iff' depends on axioms: [propext, Quot.sound]
+'MLDSA44FaultLimits.Counter.f2c_prime_candidates' does not depend on any axioms
+'MLDSA44FaultLimits.Numbers.wilson_zero_200' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLDSA44FaultLimits.Numbers.wilson_zero_400' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLDSA44FaultLimits.Numbers.wilson_zero_1400' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLDSA44FaultLimits.Numbers.wilson_zero_1199' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLDSA44FaultLimits.Numbers.wilson_zero_1200' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MLDSA44FaultLimits.Numbers.m3_partial_exposure_sites' does not depend on any axioms
+'MLDSA44FaultLimits.Numbers.phase3_totals' does not depend on any axioms
+'MLDSA44FaultLimits.Numbers.stack_percentages' does not depend on any axioms
+'MLDSA44FaultLimits.Numbers.o1_totals' does not depend on any axioms
+'MLDSA44FaultLimits.Numbers.o1_pointer_flip' depends on axioms: [propext]
+'MLDSA44FaultLimits.Numbers.w6d_post_sign_totals' does not depend on any axioms

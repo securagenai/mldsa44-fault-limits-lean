@@ -1,0 +1,9 @@
+name = "MLDSA44FaultLimits"
+version = "0.1.0"
+defaultTargets = ["MLDSA44FaultLimits"]
+
+[leanOptions]
+autoImplicit = false
+
+[[lean_lib]]
+name = "MLDSA44FaultLimits"

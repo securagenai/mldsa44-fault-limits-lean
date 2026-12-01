@@ -1,0 +1,59 @@
+% Additions to the full paper (ePrint/alphaXiv version, iacrj class).
+% (1) The release-code figure: \input this inside sections/phase3_hardened.tex,
+%     after the paragraph that introduces W5 hardened.
+% (2) The O1 section: \input this in main.tex after \input{sections/phase3_hardened}
+%     and before \section{Limits, design recommendation, and conclusion}.
+% Both use only packages already loaded by main.tex (booktabs, verbatim).
+
+%%%% (1) Release code %%%%
+\begin{figure}[tb]
+\small
+\begin{verbatim}
+// W5 checked: inspection, one comparison, one branch
+if (inspect(&ev, ...)) goto done;
+if (ct_memcmp(&ev, &expected, 56)) goto done;
+copy(B, cand, 2420); *L = 2420; rc = 0;
+
+// W5 hardened: same inspection, redundant release
+if (inspect(&ev, ...)) goto done;
+t1 = ev_token_fwd(&ev);  // OR of byte XORs | count check
+t2 = ev_token_bwd(&ev);  // reverse sum of XORs | count check
+if ((t1 | t2) != 0) goto done;       // early branch kept
+m1 = ok_mask(t1); m2 = ok_mask(t2);  // ~0 if token==0, else 0
+for (i = 0; i < 2420; i++) B[i] = cand[i] & m1 & m2;
+m = m1 & m2;  *L = (2420 & m) | (99 & ~m);
+rc = (int)((m1 & m2 & 1) - 1);
+\end{verbatim}
+\caption{Release decisions of W5 checked and W5 hardened, simplified from \texttt{src/w5h/w6.c} (\texttt{W5\_checked}, \texttt{publish\_masked}, \texttt{W5\_hardened}; volatile tokens and compiler barriers omitted). A skipped or flipped early branch in W5 hardened leaves zero masks, so $B$ receives zeros and $L$ the sentinel 99.}\label{fig:release-code}
+\end{figure}
+
+%%%% (2) Signing-phase faults on the checked designs %%%%
+\section{Signing-phase faults on the checked designs}\label{sec:o1}
+The sweeps of Section~\ref{sec:hardened} start from fixed faulty candidates, so they do not show what the checked designs do under the signing-phase populations. We therefore ran F1, pre-call, F2a and F2c$'$ on W5 checked and W5 hardened in the two RV32IMC images of the W5 hardened sweep (SHA-256 prefixes \texttt{b6754c1c} for \texttt{-O2} and \texttt{d16f4210} for \texttt{-Os}), with W1 and W5 from the same images as matched controls. The campaign workers are the unmodified scripts of the sealed campaigns; only image-specific facts were supplied (core and boundary addresses, the \textsc{ExpandMask} return, the mask base, the $\rho''$ hash call and the staged-candidate offset), each checked on 32 clean calls: the mask at the recorded base equals a host recomputation of \textsc{ExpandMask}, and the seed buffer is zero before the $\rho''$ call and equals $H(K\parallel rnd\parallel\mu)$ after it. Before any new trial, the workers reproduced 218 sealed trials (F1, pre-call, F2a, F2c$'$) in every compared field. Seed rules are unchanged, so the controls draw the same faults as the sealed campaigns; their pre-call, F2a and F2c$'$ counts equal the sealed ones.
+
+\begin{table*}[tb]\centering\footnotesize\setlength{\tabcolsep}{4.5pt}
+\caption{Signing-phase populations on the W5 hardened images (RV32IMC, both builds and both signing modes pooled), with W1 and W5 from the same images as controls. Classes as in Section~\ref{sec:space-packing}. All pre-call M outputs are flips of the key seed $K$, mask-consistent under the faulted key, with no recoverable coefficients.}\label{tab:o1}
+\begin{tabular}{llrrrrrrrr}\toprule
+Population & Design & $N$ & I & C & M & D & P & S & T \\ \midrule
+F1 single bit & W1 & 1,400 & 745 & 46 & 19 & 0 & 305 & 0 & 285 \\
+ & W5 & 1,400 & 755 & 43 & 19 & 273 & 0 & 0 & 310 \\
+ & W5 checked & 1,400 & 775 & 49 & 0 & 300 & 0 & 1 & 275 \\
+ & W5 hardened & 1,400 & 748 & 45 & 0 & 298 & 0 & 0 & 309 \\
+Pre-call key & W1 & 1,400 & 1,011 & 0 & 15 & 0 & 374 & 0 & 0 \\
+ & W5 & 1,400 & 1,017 & 0 & 24 & 359 & 0 & 0 & 0 \\
+ & W5 checked & 1,400 & 1,051 & 0 & 18 & 331 & 0 & 0 & 0 \\
+ & W5 hardened & 1,400 & 1,022 & 1 & 16 & 359 & 0 & 0 & 2 \\
+\bottomrule\end{tabular}\end{table*}
+
+\begin{table}[tb]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Mask and seed faults on the W5 hardened images ($N=400$ per cell). Leaky: released mask-inconsistent signature giving 768 coefficients. Other valid: released mask-consistent signature. Detected: status $-1$, $L=99$, $B$ untouched.}\label{tab:o1mask}
+\begin{tabular}{lrrrrr}\toprule
+ & \multicolumn{3}{c}{F2a row flips} & \multicolumn{2}{c}{F2c$'$ seed-hash skip} \\ \cmidrule(lr){2-4}\cmidrule(lr){5-6}
+Design & Leaky & Other valid & Detected & Full $s_1$ & Detected \\ \midrule
+W1 & 98 & 302 & 0 & 400 & 0 \\
+W5 & 109 & 291 & 0 & 400 & 0 \\
+W5 checked & 0 & 303 & 97 & 0 & 400 \\
+W5 hardened & 0 & 300 & 100 & 0 & 400 \\
+\bottomrule\end{tabular}\end{table}
+
+W5 checked and W5 hardened released no mask-inconsistent output under F1 (0/1,400 each; 95\% Wilson upper bound 0.27\%) or F2a (0/400; 0.95\%), and nothing under F2c$'$ (400/400 detected each), whereas W1 and W5 in the same images released 19 F1 and 98/109 F2a leaky outputs and the complete $s_1$ in all 800 F2c$'$ trials (Tables~\ref{tab:o1} and~\ref{tab:o1mask}). Their 18 and 16 pre-call M outputs all followed flips of $K$ and are mask-consistent under the faulted key; none yields coefficients. Neither design wrote $B$ in any rejected call. One F1 stack upset in W5 checked (\texttt{-Os}, hedged trial 151) flipped bit~11 of the saved pointer to $B$ (\texttt{0x80000} to \texttt{0x80800}): the verified signature was copied 2,048 bytes too far, so the call returned~0 with $L=2420$ while $B$ held zeros and 372 shifted signature bytes, and 2,048 bytes beyond $B$ were overwritten. No candidate was exposed, but no design protects the destination pointer.
