@@ -72,7 +72,7 @@ inductive Fault (N : Nat) where
   | m2 (v : W)
   | and1 (i : Fin N)       -- byte `i` copied without `& m1`
   | and2 (i : Fin N)       -- byte `i` copied without `& m2`
-  | m (v : W)              -- the combined mask used for `L` and `rc`
+  | m (v : W)              -- the combined mask used for `L` (`rc` uses `m1 &&& m2`)
   | ev (v : List Byte)     -- data fault on the shared evidence record
 
 namespace Fault
