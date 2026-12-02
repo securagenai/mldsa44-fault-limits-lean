@@ -16,8 +16,8 @@ property of the compiled binaries.
 
 ## Build and check
 
-Requirements: Lean `v4.33.0` (see `lean-toolchain`). No Mathlib, no other
-dependencies.
+Requirements: Lean `v4.33.1` (see `lean-toolchain`); the development also
+builds unchanged under `v4.33.0`. No Mathlib, no other dependencies.
 
 ```sh
 lake build                       # compiles and kernel-checks every proof
@@ -30,8 +30,10 @@ LEAN_PATH=.lake/build/lib/lean:$(lean --print-prefix)/lib/lean \
 Trusted base: the Lean 4 kernel and the three standard axioms `propext`,
 `Classical.choice`, `Quot.sound`. Every theorem uses a subset of these
 (`AXIOMS.txt`); there is no `sorry`, `native_decide`, `axiom` declaration or
-native code. `leanchecker --fresh` on the full library exited with status 0
-under Lean 4.33.0.
+native code. Under both Lean 4.33.0 and 4.33.1, `lake build` completed, the
+audit printed exactly `AXIOMS.txt`, and `leanchecker --fresh` on the full
+library exited with status 0. Lean 4.33.1 contains kernel soundness fixes,
+so it is the pinned version.
 
 ## Claims covered
 
