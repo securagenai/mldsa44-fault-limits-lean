@@ -55,7 +55,7 @@ so it is the pinned version.
 | §4 Key transcripts; `w6.c` l. 35–41 | The three stage constants have weight 32 and each is the XOR of its four step words; the twelve step words have weight 28–36; any two of these 15 values differ in ≥ 21 bits (attained); a stage word equals its constant iff all four rows pass, and otherwise differs from it in ≥ 26 bits | `StageConstants.*` | — |
 | §9 | W5 checked: one fault on the decision releases the full candidate with success status | `ReleaseDecision.w5Checked_one_fault_releases` | — |
 | §9 | W5 hardened, evidence different from its expected value (ev ≠ exp): any single fault (early branch, either token, either mask, one AND in the copy) leaves B all-zero and no success status | `ReleaseDecision.w5Hardened_one_fault_safe`, `accImpl_one_fault_safe` | tokens zero only on equality (`accImpl_one_fault_safe` instead: records of equal length n with n·255 < 2³²); mask = all-ones for 0 and 0 otherwise; a separate early comparison, if used, accepts only equal records |
-| §9 | The single-fault bound is exact: 2 faults (shared early branch) or 3 (separate early comparison) release | `ReleaseDecision.w5Hardened_two_faults_release`, `w5Hardened_three_faults_release` | mask = all-ones for 0 and 0 otherwise |
+| §9 | With a shared early branch the single-fault bound is exact: two faults release. With a separate early comparison three faults release; whether two can is not checked | `ReleaseDecision.w5Hardened_two_faults_release`, `w5Hardened_three_faults_release` | mask = all-ones for 0 and 0 otherwise |
 | §6 F2a | Unaffected row: z_j − z′_j = (c − c′)s_{1,j}; recovery if c − c′ is a unit | `KeyRecovery.differential_relation`, `recover_row`, `recover_unaffected_rows` | invertibility of c − c′; for `recover_unaffected_rows` also z = y + c·s₁ for both signatures and a mask fault that changes only row r |
 | §6 F2a | One faulted row ⇒ 3 rows = 768 coefficients; faults in distinct rows ⇒ all 1,024 | `KeyRecovery.one_row_fault_recovers_three`, `distinct_rows_cover`, `distinct_rows_recover_all` | for `distinct_rows_recover_all`: z = y + c·s₁ for the three signatures, each mask fault changes only its own row, and c − c₁ and c − c₂ are invertible |
 | §6 F2c-prime | Known mask ⇒ s₁ = (z − y)/c; 51 candidate counters in {0,…,200} | `KeyRecovery.recover_from_known_mask`, `Counter.f2c_prime_candidates` | invertibility of c |
@@ -70,21 +70,21 @@ column does not already state. The `ReleaseFig2` theorems in parentheses are
 the abstract forms; `EvaluatedCode` discharges their token and mask hypotheses
 for the evaluated code.
 
-## Points where the formalization asks for more precise wording
+## Observations from the formalization
 
-1. **Mask specification (§9; supplement; Fig. 2 comment "~0 iff token==0").**
-   "Masks … are all-ones only for a zero token" is not enough. The
+1. **Mask specification (§9; supplement; Fig. 2: `t==0 ? ~0 : 0`).** The
    single-fault result needs masks that are all-ones for a zero token **and
-   zero otherwise**. `weak_mask_spec_insufficient` shows a mask that is
-   all-ones only for zero, but 0xFE otherwise, leaks every even candidate byte
-   after one fault.
-2. **Bypass sentence (§4).** "Assuming distinct KDF outputs" covers k_out ≠ k_in.
-   "XORs a different stream" also needs distinct stream expansions for the
-   two keys (`bypass_restores_iff`).
-3. **Backward token (§9).** State the accumulator width (32 bits in the code)
-   and the record length (56 bytes). The token is a sound equality test iff
-   n·255 < 2^w; the source comment "non-negative terms cannot cancel" holds
-   only because 56·255 < 2^32 (an 8-bit sum would fail at n = 2).
+   zero otherwise**. A mask that is all-ones only for a zero token is not
+   enough: `weak_mask_spec_insufficient` gives such a mask (0xFE for every
+   non-zero token) and a faulty record for which one fault publishes a
+   non-zero candidate byte; every even byte b passes, since b ∧ 0xFE = b.
+2. **Bypass (§4).** Distinct KDF outputs give k_out ≠ k_in. For bypassing the
+   final comparison to scramble the candidate, the two keys must also expand
+   to distinct streams (`bypass_restores_iff`).
+3. **Backward token (§9).** The sum-of-XOR token is a sound equality test iff
+   n·255 < 2^w. With the 32-bit accumulator and the 56-byte record of the code
+   this holds (56·255 < 2^32); an 8-bit sum would fail at n = 2. The source
+   comment "non-negative terms cannot cancel" holds only for this reason.
 4. **Counter check (§7).** The proposed κ ≡ 0 (mod 4) check detects a fault
    iff it changes κ mod 4: it misses every single-bit or adjacent upset that
    starts at bit 2 or above.

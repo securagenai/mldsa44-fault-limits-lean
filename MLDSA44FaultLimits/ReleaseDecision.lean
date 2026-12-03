@@ -15,8 +15,10 @@ overrides; a list of length ≤ 1 is the paper's single-fault model.
   single override of the early branch, of either token, of either mask, or of
   one AND in the copy loop leaves `B` all-zero and never reports success
   (`w5Hardened_one_fault_safe`), in both early-branch variants. With a shared
-  early branch two overrides release (`w5Hardened_two_faults_release`); with
-  a separate one, three (`w5Hardened_three_faults_release`).
+  early branch two overrides release (`w5Hardened_two_faults_release`), so
+  the single-fault bound is exact; with a separate one, three overrides
+  release (`w5Hardened_three_faults_release`), and whether two can is not
+  checked.
 
 Hypotheses of the safety theorem, all explicit:
 1. each token is zero only on equality for the evidence pair at hand
