@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this development, please cite it as below."
+type: software
+title: "MLDSA44FaultLimits: Machine-Checked Statements in Lean 4"
+version: "3.5"
+license: Apache-2.0
+authors:
+  - family-names: Feretzakis
+    given-names: Georgios
+    affiliation: securagen.ai
+  - family-names: Papaspyridis
+    given-names: Alexandros
+    affiliation: securagen.ai

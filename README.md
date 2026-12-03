@@ -106,7 +106,13 @@ disassembly checks and the fault sweeps test.
 
 ## Use of generative AI
 
-The Lean development was drafted with Claude Opus 5.5 (Anthropic, Claude
-desktop application, Cowork). Every proof is checked by the Lean kernel. The
-correspondence between each Lean statement and the paper's claim is a modelling
-choice that the authors must review.
+Claude Opus 5.5 (Anthropic, Claude desktop application, Cowork) wrote the Lean
+development under the authors' direction. Every proof is checked by the Lean
+kernel. The correspondence between each Lean statement and the paper's claim
+is a modelling choice; the authors reviewed it for every statement listed in
+Table S16 of the preprint and Section S7 of the ESL supplement.
+
+## License
+
+Apache License 2.0 (`LICENSE`). Copyright 2026 the authors named above.
+Citation metadata: `CITATION.cff`.
