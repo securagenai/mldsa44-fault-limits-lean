@@ -1,0 +1,31 @@
+{
+  "title": "MLDSA44FaultLimits: Machine-Checked Statements in Lean 4",
+  "upload_type": "software",
+  "description": "<p>Lean 4 development for the paper <em>Fault Limits of Key-Bound Masked Publication for ML-DSA-44: Cross-ISA Counterexamples, Key Recovery, and a Hardened Release Decision</em> and the letter <em>Fault-Exposed ML-DSA-44 Candidates in Embedded Output Buffers: Measuring the Release Decision</em> (submitted to IEEE Embedded Systems Letters), by G. Feretzakis and A. Papaspyridis (securagen.ai).</p><p>It checks the mathematical statements of these papers: the key binding of masked publication, the equality tokens, a single-fault model of the release decision transcribed by hand from the evaluated C code, the key-recovery algebra, the counter-residue check and the arithmetic identities between reported figures. It does not check any fault-campaign count, cost figure, emulation result or property of the compiled binaries.</p><p>Lean v4.33.1, core library only (no Mathlib). Every proof is checked by the Lean kernel and uses only the standard axioms propext, Classical.choice and Quot.sound; there is no sorry and no native evaluation.</p>",
+  "creators": [
+    {
+      "name": "Feretzakis, Georgios",
+      "affiliation": "securagen.ai P.C.",
+      "orcid": "0000-0002-3597-1187"
+    },
+    {
+      "name": "Papaspyridis, Alexandros",
+      "affiliation": "securagen.ai P.C.",
+      "orcid": "0000-0001-9234-8984"
+    }
+  ],
+  "license": "Apache-2.0",
+  "access_right": "open",
+  "version": "3.6.0",
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "ML-DSA",
+    "post-quantum cryptography",
+    "fault injection",
+    "fault attacks",
+    "embedded security",
+    "release decision"
+  ],
+  "language": "eng"
+}

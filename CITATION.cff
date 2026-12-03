@@ -4,10 +4,36 @@ type: software
 title: "MLDSA44FaultLimits: Machine-Checked Statements in Lean 4"
 version: "3.6.0"
 license: Apache-2.0
+repository-code: "https://github.com/securagenai/mldsa44-fault-limits-lean"
 authors:
   - family-names: Feretzakis
     given-names: Georgios
-    affiliation: securagen.ai
+    orcid: "https://orcid.org/0000-0002-3597-1187"
+    affiliation: securagen.ai P.C.
   - family-names: Papaspyridis
     given-names: Alexandros
-    affiliation: securagen.ai
+    orcid: "https://orcid.org/0000-0001-9234-8984"
+    affiliation: securagen.ai P.C.
+keywords:
+  - Lean 4
+  - formal verification
+  - ML-DSA
+  - post-quantum cryptography
+  - fault injection
+  - fault attacks
+  - embedded security
+  - release decision
+abstract: >-
+  Lean 4 development for the paper "Fault Limits of Key-Bound Masked
+  Publication for ML-DSA-44: Cross-ISA Counterexamples, Key Recovery, and a
+  Hardened Release Decision" and the letter "Fault-Exposed ML-DSA-44
+  Candidates in Embedded Output Buffers: Measuring the Release Decision"
+  (submitted to IEEE Embedded Systems Letters). It checks the mathematical
+  statements of these papers: the key binding of masked publication, the
+  equality tokens, a single-fault model of the release decision transcribed
+  by hand from the evaluated C code, the key-recovery algebra, the
+  counter-residue check and the arithmetic identities between reported
+  figures. It does not check any fault-campaign count, cost figure, emulation
+  result or property of the compiled binaries. Lean v4.33.1, core library
+  only; every proof is checked by the Lean kernel and uses only the standard
+  axioms propext, Classical.choice and Quot.sound.

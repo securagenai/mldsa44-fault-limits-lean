@@ -119,5 +119,5 @@ Table S16 of the preprint and Section S7 of the ESL supplement.
 
 ## License
 
-Apache License 2.0 (`LICENSE`). Copyright 2026 the authors named above.
-Citation metadata: `CITATION.cff`.
+Apache License 2.0 (`LICENSE`). Copyright 2026 securagen.ai P.C.
+Citation metadata: `CITATION.cff` and `.zenodo.json`.
