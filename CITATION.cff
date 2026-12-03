@@ -28,7 +28,7 @@ abstract: >-
   Publication for ML-DSA-44: Cross-ISA Counterexamples, Key Recovery, and a
   Hardened Release Decision" and the letter "Fault-Exposed ML-DSA-44
   Candidates in Embedded Output Buffers: Measuring the Release Decision"
-  (submitted to IEEE Embedded Systems Letters). It checks the mathematical
+  (being submitted to IEEE Embedded Systems Letters). It checks the mathematical
   statements of these papers: the key binding of masked publication, the
   equality tokens, a single-fault model of the release decision transcribed
   by hand from the evaluated C code, the key-recovery algebra, the
