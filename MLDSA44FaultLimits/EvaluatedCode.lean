@@ -15,10 +15,11 @@ This module discharges the two hypotheses of `ReleaseFig2` for that code:
   zero only on equality (the 32-bit sum cannot wrap: 56 · 255 < 2^32);
 * `withCount_short`: a loop that ran other than 56 times yields a non-zero
   token whatever the accumulator holds (the iteration-count check).
-The resulting theorems about `codeImpl` assume only what their statements
-say (56-byte records that differ, at most one fault in the decision) and, for
-`code_only_evidence_fault_releases`, a candidate with a non-zero byte and an
-evidence overwrite that keeps the record at 56 bytes.
+Of the resulting theorems about `codeImpl`, `code_single_fault_safe` assumes
+two different 56-byte records and at most one fault in the decision;
+`code_only_evidence_fault_releases` assumes two different 56-byte records, a
+candidate with a non-zero byte and an evidence overwrite that keeps the record
+at 56 bytes; the others assume nothing.
 -/
 import MLDSA44FaultLimits.ReleaseFig2
 import MLDSA44FaultLimits.Accumulators

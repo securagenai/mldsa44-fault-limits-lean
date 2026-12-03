@@ -42,7 +42,7 @@ so it is the pinned version.
 | §4 Key transcripts | Fixed-length fields make the KDF input injective in (b, E, c̃) | `KeyBinding.kdfInput_injective` | — |
 | §4 | Evidence or challenge mismatch ⇒ k_out ≠ k_in | `KeyBinding.key_binding` | no KDF collision on the two inputs |
 | §4, Alg. 1 | Matching keys expose the accepted encoding | `KeyBinding.release_correct` | — |
-| §4 | Bypassing the final comparison publishes C ⊕ S(k_in) ⊕ S(k_out); it equals C iff the streams agree | `KeyBinding.bypass_publishes`, `bypass_restores_iff`, `bypass_scrambled`, `mismatch_bypass_scrambled` | no KDF collision; distinct streams for distinct keys |
+| §4 | Bypassing the final comparison publishes C ⊕ S(k_in) ⊕ S(k_out); it equals C iff the streams agree, and after an evidence or challenge mismatch it differs from C | `KeyBinding.bypass_publishes`, `bypass_restores_iff`, `bypass_scrambled`, `mismatch_bypass_scrambled` | no KDF collision; distinct streams for distinct keys |
 | §7, §8 | An incoming key equal to a public value (zero key, keyless stream) lets anyone decode all of B | `KeyBinding.public_key_decodes` | — |
 | §8 | Two absorbs of the same key at one sponge position cancel (k ⊕ k = 0) | `KeyBinding.double_absorb_cancels` | XOR-absorb model of the rate |
 | §4 | A mismatch cannot cancel in an OR accumulator (bytes or words, forward or reverse) | `Accumulators.orToken_eq_zero_iff`, `orAcc_eq_zero_iff`, `orAcc_reverse_eq_zero_iff` | inputs of equal length; accumulator ≥ 8 bits for bytes |
@@ -54,10 +54,10 @@ so it is the pinned version.
 | Letter §VI Limitations | The only single fault that publishes the candidate overwrites the shared evidence record with its expected value; two token faults also publish it | `EvaluatedCode.code_only_evidence_fault_releases`, `code_evidence_fault_releases`, `code_two_faults_release` | for `code_only_evidence_fault_releases`: different 56-byte records; the candidate has a non-zero byte (an all-zero candidate equals the zeroed output); an evidence overwrite keeps 56 bytes, as the C array does |
 | §4 Key transcripts; `w6.c` l. 35–41 | The three stage constants have weight 32 and each is the XOR of its four step words; the twelve step words have weight 28–36; any two of these 15 values differ in ≥ 21 bits (attained); a stage word equals its constant iff all four rows pass, and otherwise differs from it in ≥ 26 bits | `StageConstants.*` | — |
 | §9 | W5 checked: one fault on the decision releases the full candidate with success status | `ReleaseDecision.w5Checked_one_fault_releases` | — |
-| §9 | W5 hardened: any single fault (early branch, either token, either mask, one AND in the copy) leaves B all-zero and no success status | `ReleaseDecision.w5Hardened_one_fault_safe`, `accImpl_one_fault_safe` | tokens zero only on equality (`accImpl_one_fault_safe` instead: records of equal length n with n·255 < 2³²); mask = all-ones for 0 and 0 otherwise; a separate early comparison, if used, accepts only equal records |
+| §9 | W5 hardened, evidence different from its expected value (ev ≠ exp): any single fault (early branch, either token, either mask, one AND in the copy) leaves B all-zero and no success status | `ReleaseDecision.w5Hardened_one_fault_safe`, `accImpl_one_fault_safe` | tokens zero only on equality (`accImpl_one_fault_safe` instead: records of equal length n with n·255 < 2³²); mask = all-ones for 0 and 0 otherwise; a separate early comparison, if used, accepts only equal records |
 | §9 | The single-fault bound is exact: 2 faults (shared early branch) or 3 (separate early comparison) release | `ReleaseDecision.w5Hardened_two_faults_release`, `w5Hardened_three_faults_release` | mask = all-ones for 0 and 0 otherwise |
-| §6 F2a | Unaffected row: z_j − z′_j = (c − c′)s_{1,j}; recovery if c − c′ is a unit | `KeyRecovery.differential_relation`, `recover_row`, `recover_unaffected_rows` | invertibility of c − c′ |
-| §6 F2a | One faulted row ⇒ 3 rows = 768 coefficients; faults in distinct rows ⇒ all 1,024 | `KeyRecovery.one_row_fault_recovers_three`, `distinct_rows_cover`, `distinct_rows_recover_all` | for `distinct_rows_recover_all`: invertibility of c − c₁ and c − c₂ |
+| §6 F2a | Unaffected row: z_j − z′_j = (c − c′)s_{1,j}; recovery if c − c′ is a unit | `KeyRecovery.differential_relation`, `recover_row`, `recover_unaffected_rows` | invertibility of c − c′; for `recover_unaffected_rows` also z = y + c·s₁ for both signatures and a mask fault that changes only row r |
+| §6 F2a | One faulted row ⇒ 3 rows = 768 coefficients; faults in distinct rows ⇒ all 1,024 | `KeyRecovery.one_row_fault_recovers_three`, `distinct_rows_cover`, `distinct_rows_recover_all` | for `distinct_rows_recover_all`: z = y + c·s₁ for the three signatures, each mask fault changes only its own row, and c − c₁ and c − c₂ are invertible |
 | §6 F2c-prime | Known mask ⇒ s₁ = (z − y)/c; 51 candidate counters in {0,…,200} | `KeyRecovery.recover_from_known_mask`, `Counter.f2c_prime_candidates` | invertibility of c |
 | §7 trial 64 | κ ∈ 4ℕ; 51 unreachable; 36→39 flips bits 0–1; nonce sets disjoint | `Counter.reachable_iff`, `fifty_one_unreachable`, `trial64_*` | — |
 | §7 | The κ ≡ 0 (mod 4) check detects exactly the faults that change κ mod 4 | `Counter.residue_check_detects_iff`, `single_bit_detected_iff`, `adjacent_bits_detected_iff` | fault-free κ ≡ 0 (mod 4); at least one flipped bit for adjacent upsets |
@@ -66,7 +66,9 @@ so it is the pinned version.
 | §5, §7, §9, S3, S5, letter, O1 | Arithmetic identities between reported figures (incl. 3,600/14,400 O1 trials, the bit-11 pointer flip: 2,048 and 372 bytes) | `Numbers.*` | — |
 
 The last column lists the hypotheses of the named theorems that the Statement
-column does not already state.
+column does not already state. The `ReleaseFig2` theorems in parentheses are
+the abstract forms; `EvaluatedCode` discharges their token and mask hypotheses
+for the evaluated code.
 
 ## Points where the formalization asks for more precise wording
 
