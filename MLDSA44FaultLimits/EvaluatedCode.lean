@@ -15,8 +15,10 @@ This module discharges the two hypotheses of `ReleaseFig2` for that code:
   zero only on equality (the 32-bit sum cannot wrap: 56 · 255 < 2^32);
 * `withCount_short`: a loop that ran other than 56 times yields a non-zero
   token whatever the accumulator holds (the iteration-count check).
-The resulting theorems about `codeImpl` have no hypotheses beyond the
-lengths of the records.
+The resulting theorems about `codeImpl` assume only what their statements
+say (56-byte records that differ, at most one fault in the decision) and, for
+`code_only_evidence_fault_releases`, a candidate with a non-zero byte and an
+evidence overwrite that keeps the record at 56 bytes.
 -/
 import MLDSA44FaultLimits.ReleaseFig2
 import MLDSA44FaultLimits.Accumulators
@@ -127,7 +129,9 @@ theorem code_single_fault_safe {N : Nat} (ev₀ exp : List Byte) (h₀ : ev₀.l
     (tokBwdC_sound ev₀ exp h₀ h) okMaskC_exact fs hfs hin
 
 /-- **The only single fault that publishes the candidate** in the evaluated
-release overwrites the 56-byte evidence record with its expected value. -/
+release overwrites the 56-byte evidence record with its expected value. The
+candidate has a non-zero byte (an all-zero candidate equals the zeroed
+output), and an overwrite keeps the record at 56 bytes, as the C array does. -/
 theorem code_only_evidence_fault_releases {N : Nat} (ev₀ exp : List Byte)
     (h₀ : ev₀.length = 56) (h : exp.length = 56) (hne : ev₀ ≠ exp) (cand : Buf N)
     (hnz : ∃ i, cand i ≠ 0) (f : Fault N) (hf : ∀ v, f = .ev v → v.length = 56)

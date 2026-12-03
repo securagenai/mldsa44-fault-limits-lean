@@ -24,7 +24,9 @@ Hypotheses of the safety theorem, all explicit:
    for the sum);
 2. `mask t` is all-ones for `t = 0` **and zero otherwise**. The weaker wording
    "all-ones only for a zero token" does not suffice:
-   `weak_mask_spec_insufficient` gives a single-fault partial leak.
+   `weak_mask_spec_insufficient` gives a single-fault partial leak;
+3. a separate early comparison (`Impl.pre = some p`), if used, accepts only
+   equal records.
 The iteration-count checks of the two comparisons are not needed for the
 single-fault result (a fault may set either token to any value).
 

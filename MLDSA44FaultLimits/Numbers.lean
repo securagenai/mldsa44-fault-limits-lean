@@ -9,6 +9,11 @@ not re-derived here). The only numerical input is the bracket
 `3.8414588 ≤ z² ≤ 3.8414589` for `z = Φ⁻¹(0.975) = 1.95996398…`; with `z²`
 written as `Z/10⁷`, the endpoint is `Z/(n·10⁷ + Z)`. A value printed as
 `p.pq %` must lie in `[p.pq − 0.005, p.pq + 0.005) %`.
+
+`Z` ranges over the naturals, so each theorem checks the two ends of the
+bracket, `Z = 38414588` and `Z = 38414589`. Since `x/(n + x)` increases with
+`x`, the printed value then holds for every `z²` in the bracket, including the
+true value `3.84145882…`; this monotonicity step is not formalized.
 -/
 namespace MLDSA44FaultLimits.Numbers
 

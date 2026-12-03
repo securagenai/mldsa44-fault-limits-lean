@@ -37,8 +37,10 @@ Results
 
 Hypotheses: tokens zero only on equality and `ok_mask t = 0xFFFFFFFF` for
 `t = 0` **and `0` otherwise** (`ExactMask32`). Both are discharged for the
-evaluated code in `EvaluatedCode`. The iteration-count parts of the tokens are
-not needed for these results.
+evaluated code in `EvaluatedCode`. `fig2_only_evidence_fault_releases` also
+needs a candidate with a non-zero byte and a forward token that is zero only
+on equality for the overwriting record. The iteration-count parts of the
+tokens are not needed for these results.
 -/
 import MLDSA44FaultLimits.Basic
 import MLDSA44FaultLimits.Accumulators
