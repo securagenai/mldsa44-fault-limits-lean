@@ -11,16 +11,18 @@ overrides; a list of length ≤ 1 is the paper's single-fault model.
 * **W5 hardened.** Two independent tokens `t₁` (forward) and `t₂` (backward),
   two masks `m₁ = mask t₁`, `m₂ = mask t₂`, copy `B[i] = c[i] ∧ m₁ ∧ m₂`,
   success derived from the masks. The early rejection branch is kept;
-  `Impl.pre` selects whether it reads `t₁` or a separate comparison. A
-  single override of the early branch, of either token, of either mask, or of
-  one AND in the copy loop leaves `B` all-zero and never reports success
+  `Impl.pre` selects whether it reads `t₁` or a separate comparison. When the
+  evidence differs from its expected value (`ev ≠ exp`), a single override of
+  the early branch, of either token, of either mask, or of one AND in the copy
+  loop leaves `B` all-zero and never reports success
   (`w5Hardened_one_fault_safe`), in both early-branch variants. With a shared
   early branch two overrides release (`w5Hardened_two_faults_release`), so
   the single-fault bound is exact; with a separate one, three overrides
   release (`w5Hardened_three_faults_release`), and whether two can is not
   checked.
 
-Hypotheses of the safety theorem, all explicit:
+Hypotheses of the safety theorem, all explicit, besides `ev ≠ exp` and at
+most one override:
 1. each token is zero only on equality for the evidence pair at hand
    (proved for the OR and sum tokens in `Accumulators`, with `n·255 < 2^w`
    for the sum);
